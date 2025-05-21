@@ -11,7 +11,7 @@ DE1_SoC.qws
 DE1_SoC.sld
 DE1_SoC.sof
 DE1_SoC.sta.*
-DE1_SoC.sv.bak
+*.bak
 incremental_db/
 .qsys_edit/
 c5_pin_model_dump.txt
