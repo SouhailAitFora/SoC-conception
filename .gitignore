@@ -19,4 +19,4 @@ c5_pin_model_dump.txt
 *.elf
 *~
 make.out
-prog-gpio-validation-sim
+work

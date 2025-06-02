@@ -16,11 +16,11 @@ logic[31:0] readdata;
 logic[31:0] enable;
 logic[31:0] irq_mask;
 logic[31:0] irq_pol;
+logic irq_sig;
+logic irq_reg;
 
-assign data_in = pio_i;
 assign pio_o = data_out;
 assign avs_readdata = readdata;
-assign irq = '0;
 
 always_comb begin
     case (avs_address)
@@ -36,21 +36,34 @@ always_ff @(posedge clk or negedge reset_n)
 begin
     if(!reset_n)
     begin
+        data_in  <= '0;
         data_out <= '0;
         enable   <= '0;
         irq_mask <= '0;
         irq_pol  <= '0;
+        irq_reg  <= '0;
     end
-    else if(avs_address)
+    else 
     begin
-        case (avs_address)
-            'd0  : data_out <= avs_writedata & enable;
-            'd4  : enable   <= avs_writedata;
-            'd8  : irq_mask <= avs_writedata;
-            'd12 : irq_pol  <= avs_writedata;
-            //todo 16
-        endcase   
+        data_in <= pio_i;
+
+        if(irq_sig)
+            irq_reg <= 1;
+
+        if(avs_write)
+        begin
+            case (avs_address)
+                'd0  : data_out <= avs_writedata & enable;
+                'd4  : enable   <= avs_writedata;
+                'd8  : irq_mask <= avs_writedata;
+                'd12 : irq_pol  <= avs_writedata;
+                'd16 : irq_reg  <= 0;
+            endcase   
+        end
     end
 end
+
+assign irq_sig = |((data_in ^ irq_pol) & enable & irq_mask);
+assign irq = irq_reg;
 
 endmodule

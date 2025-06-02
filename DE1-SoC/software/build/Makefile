@@ -29,7 +29,7 @@ LDFLAGS += -Wl,--section-start -Wl,.reset=0x0
 LDFLAGS += -Wl,--section-start -Wl,.exceptions=0x20
 LDFLAGS += -Wl,--defsym -Wl,nasys_program_mem=0x200
 LDFLAGS += -Wl,--defsym -Wl,nasys_data_mem=0x200
-LDFLAGS += -Wl,--defsym -Wl,nasys_stack_top=0x5000
+LDFLAGS += -Wl,--defsym -Wl,nasys_stack_top=0x10000
 
 VPATH = ../lib ../src
 
