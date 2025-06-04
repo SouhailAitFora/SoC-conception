@@ -30,27 +30,11 @@
          type = "String";
       }
    }
-   element Input_gpio
-   {
-      datum _sortIndex
-      {
-         value = "3";
-         type = "int";
-      }
-   }
-   element Input_gpio.s1
-   {
-      datum baseAddress
-      {
-         value = "69664";
-         type = "String";
-      }
-   }
    element JTAG_UART
    {
       datum _sortIndex
       {
-         value = "4";
+         value = "3";
          type = "int";
       }
       datum sopceditor_expanded
@@ -63,7 +47,7 @@
    {
       datum baseAddress
       {
-         value = "69680";
+         value = "69664";
          type = "String";
       }
    }
@@ -113,7 +97,7 @@
    {
       datum _sortIndex
       {
-         value = "5";
+         value = "4";
          type = "int";
       }
    }
@@ -150,11 +134,6 @@
  <interface name="leds" internal="prog_gpio_0.leds" />
  <interface name="pio" internal="prog_gpio_0.pio" type="conduit" dir="end" />
  <interface name="reset" internal="clk_0.clk_in_reset" type="reset" dir="end" />
- <interface
-   name="sw"
-   internal="Input_gpio.external_connection"
-   type="conduit"
-   dir="end" />
  <module
    name="Embedded_Processor"
    kind="altera_nios2_gen2"
@@ -179,7 +158,7 @@
   <parameter name="dataAddrWidth" value="17" />
   <parameter name="dataMasterHighPerformanceAddrWidth" value="1" />
   <parameter name="dataMasterHighPerformanceMapParam" value="" />
-  <parameter name="dataSlaveMapParam"><![CDATA[<address-map><slave name='RAM_ROM.s1' start='0x0' end='0x10000' type='altera_avalon_onchip_memory2.s1' /><slave name='Embedded_Processor.debug_mem_slave' start='0x10800' end='0x11000' type='altera_nios2_gen2.debug_mem_slave' /><slave name='prog_gpio_0.avalon_slave_0' start='0x11000' end='0x11020' type='prog_gpio.avalon_slave_0' /><slave name='Input_gpio.s1' start='0x11020' end='0x11030' type='altera_avalon_pio.s1' /><slave name='JTAG_UART.avalon_jtag_slave' start='0x11030' end='0x11038' type='altera_avalon_jtag_uart.avalon_jtag_slave' /></address-map>]]></parameter>
+  <parameter name="dataSlaveMapParam"><![CDATA[<address-map><slave name='RAM_ROM.s1' start='0x0' end='0x10000' type='altera_avalon_onchip_memory2.s1' /><slave name='Embedded_Processor.debug_mem_slave' start='0x10800' end='0x11000' type='altera_nios2_gen2.debug_mem_slave' /><slave name='prog_gpio_0.avalon_slave_0' start='0x11000' end='0x11020' type='prog_gpio.avalon_slave_0' /><slave name='JTAG_UART.avalon_jtag_slave' start='0x11020' end='0x11028' type='altera_avalon_jtag_uart.avalon_jtag_slave' /></address-map>]]></parameter>
   <parameter name="data_master_high_performance_paddr_base" value="0" />
   <parameter name="data_master_high_performance_paddr_size" value="0" />
   <parameter name="data_master_paddr_base" value="0" />
@@ -225,7 +204,7 @@
   <parameter name="instruction_master_high_performance_paddr_size" value="0" />
   <parameter name="instruction_master_paddr_base" value="0" />
   <parameter name="instruction_master_paddr_size" value="0" />
-  <parameter name="internalIrqMaskSystemInfo" value="33" />
+  <parameter name="internalIrqMaskSystemInfo" value="96" />
   <parameter name="io_regionbase" value="0" />
   <parameter name="io_regionsize" value="0" />
   <parameter name="master_addr_map" value="false" />
@@ -337,20 +316,6 @@
   <parameter name="tracefilename" value="" />
   <parameter name="userDefinedSettings" value="" />
  </module>
- <module name="Input_gpio" kind="altera_avalon_pio" version="21.1" enabled="1">
-  <parameter name="bitClearingEdgeCapReg" value="false" />
-  <parameter name="bitModifyingOutReg" value="false" />
-  <parameter name="captureEdge" value="false" />
-  <parameter name="clockRate" value="50000000" />
-  <parameter name="direction" value="Input" />
-  <parameter name="edgeType" value="RISING" />
-  <parameter name="generateIRQ" value="false" />
-  <parameter name="irqType" value="LEVEL" />
-  <parameter name="resetValue" value="0" />
-  <parameter name="simDoTestBenchWiring" value="false" />
-  <parameter name="simDrivenValue" value="0" />
-  <parameter name="width" value="10" />
- </module>
  <module
    name="JTAG_UART"
    kind="altera_avalon_jtag_uart"
@@ -415,7 +380,7 @@
    start="Embedded_Processor.data_master"
    end="JTAG_UART.avalon_jtag_slave">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00011030" />
+  <parameter name="baseAddress" value="0x00011020" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -448,15 +413,6 @@
  <connection
    kind="avalon"
    version="21.1"
-   start="Embedded_Processor.data_master"
-   end="Input_gpio.s1">
-  <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00011020" />
-  <parameter name="defaultConnection" value="false" />
- </connection>
- <connection
-   kind="avalon"
-   version="21.1"
    start="Embedded_Processor.instruction_master"
    end="Embedded_Processor.debug_mem_slave">
   <parameter name="arbitrationPriority" value="1" />
@@ -478,7 +434,6 @@
    start="clk_0.clk"
    end="Embedded_Processor.clk" />
  <connection kind="clock" version="21.1" start="clk_0.clk" end="JTAG_UART.clk" />
- <connection kind="clock" version="21.1" start="clk_0.clk" end="Input_gpio.clk" />
  <connection kind="clock" version="21.1" start="clk_0.clk" end="RAM_ROM.clk1" />
  <connection kind="clock" version="21.1" start="clk_0.clk" end="prog_gpio_0.clock" />
  <connection
@@ -486,7 +441,7 @@
    version="21.1"
    start="Embedded_Processor.irq"
    end="prog_gpio_0.interrupt_sender">
-  <parameter name="irqNumber" value="0" />
+  <parameter name="irqNumber" value="6" />
  </connection>
  <connection
    kind="interrupt"
@@ -510,11 +465,6 @@
    version="21.1"
    start="clk_0.clk_reset"
    end="prog_gpio_0.reset" />
- <connection
-   kind="reset"
-   version="21.1"
-   start="clk_0.clk_reset"
-   end="Input_gpio.reset" />
  <connection
    kind="reset"
    version="21.1"

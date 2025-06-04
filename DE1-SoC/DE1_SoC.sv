@@ -186,8 +186,8 @@ assign ps2_dat2      = 'z;
     cpu_system u0 (
         .clk_clk       ( clock_50 ) ,
         .reset_reset_n ( key[0]   ) ,
-        .sw_export     ( sw       ) ,
-	  .pio_out       ( ledr     ) ,
+        .pio_in        ( sw       ) ,
+		  .pio_out       ( ledr     ) ,
     );
 
 endmodule
