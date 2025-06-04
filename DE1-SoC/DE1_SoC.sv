@@ -187,7 +187,7 @@ assign ps2_dat2      = 'z;
         .clk_clk       ( clock_50 ) ,
         .reset_reset_n ( key[0]   ) ,
         .sw_export     ( sw       ) ,
-        .leds_out   ( ledr     )
+	  .pio_out       ( ledr     ) ,
     );
 
 endmodule

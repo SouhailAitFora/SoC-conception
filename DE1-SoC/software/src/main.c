@@ -4,7 +4,7 @@
 
 // define macros to access to the data registers of
 // the LEDs and SWs PIOs
-#define SW    (*(volatile unsigned int*) 0x00011020)
+#define SW (*(volatile unsigned int*) 0x00011020)
 
 typedef struct {
   uint32_t data;
@@ -18,6 +18,7 @@ typedef struct {
 
 void handler(){
   printf("Interruption occured\n");
+  LEDS->irq_ack = 1;
 }
 
 int main(){
@@ -25,11 +26,11 @@ int main(){
 
   printf("%#010x\n", LEDS->data);
 
-  irq_enable();
-
   RegisterISR(0, handler);
 
-  LEDS->irq_mask = 0x00000200;
+  irq_enable();
+
+  //LEDS->irq_mask = 0x00000200;
 
   printf("%#010x\n", LEDS->irq_mask);
 
