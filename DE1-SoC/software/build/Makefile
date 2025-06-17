@@ -14,7 +14,7 @@ LDFLAGS  = -Tnios_cpp_build.ld -nostartfiles
 
 # Change the following parameters to correspond to the system memory mapping
 # JTAG UART address
-CFLAGS  += -D_JTAG_UART_BASE=0x9020
+CFLAGS  += -D_JTAG_UART_BASE=0x11020
 #
 # Memory organization
 #
