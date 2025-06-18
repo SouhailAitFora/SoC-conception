@@ -74,7 +74,7 @@ begin
 
     if(state == R1)
       data_in[0] <= avm_readdata;
-      
+
     if(state == R2)
       data_in[1] <= avm_readdata;
 
@@ -143,13 +143,13 @@ begin
 
   W1 : begin
     avm_write = 1;
-    avm_address = src_addr_reg + 8 * num_counter;
+    avm_address = dest_addr_reg + 8 * num_counter;
     avm_writedata = data_out[0];
   end
 
   W2 : begin
     avm_write = 1;
-    avm_address = src_addr_reg + 8 * num_counter + 4;
+    avm_address = dest_addr_reg + 8 * num_counter + 4;
     avm_writedata = data_out[1];
   end
 
