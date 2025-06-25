@@ -57,8 +57,10 @@ logic[1:0][31:0] data_in;
 logic[1:0][31:0] data_out;
 logic[31:0] num_counter;
 logic finish;
+logic present_start;
+logic present_eoc;
 
-assign finish = num_counter == num_blk_reg - 1;
+assign finish = (num_counter == num_blk_reg - 1);
 
 always_ff@(posedge clk or negedge reset_n)
 begin
@@ -67,45 +69,43 @@ begin
     state <= INIT;
     data_in <= '0;
     num_counter <= '0;
-    data_out <= '0;
+    present_start <= 0;
   end
   else
   begin
-
     if(state == R1)
       data_in[0] <= avm_readdata;
 
     if(state == R2)
       data_in[1] <= avm_readdata;
 
-    if(state == C)
-      data_out <= data_in;
-
-    if(state == W2 && !avm_waitrequest)
-    begin
-      if(finish)
-        num_counter <= '0;
-      else
-        num_counter <= num_counter + 1;
-    end
-
     case(state)
     INIT : if(start_dma) state <= R1;
 
     R1   : if(!avm_waitrequest) state <= R2;
 
-    R2   : if(!avm_waitrequest) state <= C;
+    R2   : if(!avm_waitrequest)begin
+      state <= C;
+      present_start <= 1;
+    end 
 
-    C    : state <= W1;
+    C    : begin
+      present_start <= 0;
+      if(present_eoc) state <= W1;
+    end
 
     W1   : if(!avm_waitrequest) state <= W2;
 
     W2   : begin
       if(!avm_waitrequest)
-        if(finish)
+        if(finish) begin
           state <= IRQ;
-        else
+          num_counter <= '0;
+        end
+        else begin
           state <= R1;
+          num_counter <= num_counter + 1;
+        end
     end
 
     IRQ  : if(!start_dma) state <= INIT;
@@ -160,5 +160,15 @@ begin
 
   endcase
 end
+
+present present_0(
+          .clk(clk),
+          .nrst(reset_n),
+          .start(present_start),
+          .eoc(present_eoc),
+          .plaintext(data_in),
+          .key(key_reg),
+          .ciphertext(data_out)
+);
 
 endmodule

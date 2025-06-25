@@ -6,3 +6,8 @@ avalon_sim_src/avalon_master_bfm_module.sv
 avalon_sim_src/avalon_sram_model.sv
 testbench.sv
 ../avalon_accel.sv
+../present.sv
+../present_pkg.sv
+../present_dp.sv
+../present_ctrl.sv
+../SBox.sv

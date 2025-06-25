@@ -40,7 +40,11 @@ set_fileset_property QUARTUS_SYNTH TOP_LEVEL avalon_accel
 set_fileset_property QUARTUS_SYNTH ENABLE_RELATIVE_INCLUDE_PATHS false
 set_fileset_property QUARTUS_SYNTH ENABLE_FILE_OVERWRITE_MODE false
 add_fileset_file avalon_accel.sv SYSTEM_VERILOG PATH avalon_accel.sv TOP_LEVEL_FILE
-
+add_fileset_file present.sv SYSTEM_VERILOG PATH present.sv TOP_LEVEL_FILE
+add_fileset_file present_pkg.sv SYSTEM_VERILOG PATH present_pkg.sv TOP_LEVEL_FILE
+add_fileset_file present_dp.sv SYSTEM_VERILOG PATH present_dp.sv TOP_LEVEL_FILE
+add_fileset_file present_ctrl.sv SYSTEM_VERILOG PATH present_ctrl.sv TOP_LEVEL_FILE
+add_fileset_file SBox.sv SYSTEM_VERILOG PATH SBox.sv TOP_LEVEL_FILE
 
 # 
 # parameters
