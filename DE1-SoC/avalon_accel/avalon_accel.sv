@@ -55,6 +55,7 @@ enum logic[2:0] {INIT, R1, R2, C, W1, W2, IRQ, NEVER} state;
 
 logic[1:0][31:0] data_in;
 logic[1:0][31:0] data_out;
+logic[63:0] result;
 logic[31:0] num_counter;
 logic finish;
 logic present_start;
@@ -70,6 +71,7 @@ begin
     data_in <= '0;
     num_counter <= '0;
     present_start <= 0;
+    data_out <= '0;
   end
   else
   begin
@@ -91,7 +93,10 @@ begin
 
     C    : begin
       present_start <= 0;
-      if(present_eoc) state <= W1;
+      if(present_eoc) begin
+        state <= W1;
+        data_out <= result;
+      end;
     end
 
     W1   : if(!avm_waitrequest) state <= W2;
@@ -168,7 +173,7 @@ present present_0(
           .eoc(present_eoc),
           .plaintext(data_in),
           .key(key_reg),
-          .ciphertext(data_out)
+          .ciphertext(result)
 );
 
 endmodule

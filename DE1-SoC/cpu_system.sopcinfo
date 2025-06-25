@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="cpu_system" kind="cpu_system" version="1.0" fabric="QSYS">
  <!-- Format version 21.1 850 (Future versions may contain additional information.) -->
- <!-- 2025.06.25.14:30:34 -->
+ <!-- 2025.06.25.17:27:45 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
-  <value>1750854634</value>
+  <value>1750865265</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>false</visible>

@@ -50,14 +50,14 @@ int main(){
 
   printf("gpio configured\n");
 
-  encr_in[0] = 612345678;
+  encr_in[0] = 0xbade0001bade0000;
   encr_in[1] = 112358132;
   encr_in[2] = 248163264;
 
-  DMA->k[0] = 11;
-  DMA->k[1] = 13;
-  DMA->k[2] = 17;
-  DMA->k[3] = 19;
+  DMA->k[0] = 0xdeadbeef;
+  DMA->k[1] = 0xc01dcafe;
+  DMA->k[2] = 0xbadec0de;
+  DMA->k[3] = 0x8badf00d;
 
   DMA->src = (uint32_t) &encr_in;
   DMA->dest = (uint32_t) &encr_out;
